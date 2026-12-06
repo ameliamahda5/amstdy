@@ -69,9 +69,48 @@ nav{left:0;right:0;margin:0 auto;width:calc(100% - 24px);max-width:440px;bottom:
 .pr{width:220px;height:220px;margin:14px auto;border-radius:50%;padding:11px;background:conic-gradient(var(--ac) var(--p,0%),var(--in) 0);display:grid}
 .pr .big{background:var(--sf);border-radius:50%;display:grid;place-items:center;font-size:52px;letter-spacing:-1px}
 .hm{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin:8px 0}.hm i{aspect-ratio:1;border-radius:7px;background:var(--in)}
+/* ===== v9 responsif: tablet & laptop ===== */
+@media(min-width:700px){
+header,main{max-width:900px}
+#app{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;align-items:start}
+#app>*:not(.card){grid-column:1/-1}
+#app .card{margin:0}
+#app:not(:has(.card+.card))>.card{grid-column:1/-1;max-width:760px}
+.ng{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+}
+@media(min-width:1000px){
+body{padding-bottom:40px}
+header{max-width:none;margin:0 0 0 var(--sw,230px);padding:18px 36px 6px;justify-content:flex-end}.logo{display:none}
+main{max-width:1240px;margin:0 0 0 var(--sw,230px);padding:8px 36px 40px}
+nav{left:0;right:auto;top:0;bottom:0;width:var(--sw,230px);max-width:none;margin:0;flex-direction:column;justify-content:flex-start;gap:6px;padding:92px 14px 14px;border-radius:0 32px 32px 0;border-left:0}
+nav::before{content:"amstdy";position:absolute;top:26px;left:28px;font-weight:700;font-size:28px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav button{flex:none;display:flex;align-items:center;gap:12px;font-size:15px;padding:12px 16px;border-radius:18px;justify-content:flex-start;text-align:left}
+nav span{padding:0!important;font-size:20px;background:none!important}
+nav .on{background:var(--in)}
+.fab{bottom:30px;right:36px}
+}
+#sbt{display:none}
+@media(min-width:1000px){
+body.sbc{--sw:78px}
+nav,main,header{transition:width .2s,margin .2s}
+body.sbc nav{padding:112px 8px 14px}
+body.sbc nav button{justify-content:center;font-size:0;padding:12px 0}
+body.sbc nav span{font-size:22px}
+body.sbc nav::before{font-size:15px;left:0;width:100%;text-align:center;top:74px}
+#sbt{display:grid;place-items:center;position:fixed;top:28px;left:calc(var(--sw,230px) - 17px);width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:var(--g);box-shadow:0 6px 16px rgba(31,111,224,.38);z-index:7;cursor:pointer;padding:0;transition:left .2s,transform .15s}
+#sbt:hover{transform:scale(1.1)}
+#sbt::before{content:"";width:9px;height:9px;border:solid #fff;border-width:0 0 2.6px 2.6px;border-radius:1px;transform:rotate(45deg);margin-left:3px}
+body.sbc #sbt::before{transform:rotate(-135deg);margin-left:0;margin-right:3px}
+}
+.hclk{font-size:40px;font-weight:700;letter-spacing:-1px;line-height:1.15;margin:2px 0 4px;position:relative;z-index:1}
+.chps{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chp{border:0;background:var(--in);border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;color:var(--tx)}
+#bwi{flex:3;min-width:220px}
+#bwrap{display:none}
+@media(min-width:1000px){body.ph #bwrap{display:block;margin:0 0 0 var(--sw,230px);padding:0 36px 40px;max-width:1240px;transition:margin .2s}}
 </style></head><body>
 <header><span class="logo">amstdy</span><button class="ic" aria-label="Cari" data-a="op" data-t="q">🔍</button><button class="ic w" id="hp" data-a="op" data-t="pomo">🍅 25:00</button><button class="ic" aria-label="Pengaturan" data-a="go" data-p="me">⚙️</button></header>
-<main id="app"></main><div id="fab"></div><nav id="nav"></nav><div id="mo"></div>
+<main id="app"></main><div id="bwrap"><div class="card"><div class="hd"><h2>🌐 Browser mini</h2><button class="ic" id="bwo" title="Buka di jendela baru" aria-label="Buka di jendela baru">↗</button><button class="ic" id="bwx" title="Tutup halaman" aria-label="Tutup halaman">✕</button></div><div class="bt"><input id="bwi" placeholder="Ketik alamat web, atau kata untuk mencari di Google..."><button class="btn" id="bwg">Buka</button></div><div class="chps" id="bwch"></div><p class="s" id="bwh" style="display:none">Kalau halaman kosong, situs itu tidak mengizinkan ditampilkan di dalam sini. Klik ↗ untuk membukanya di jendela baru.</p><iframe id="bwfr" class="fr" style="display:none;height:62vh" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe></div></div><div id="fab"></div><nav id="nav"></nav><div id="mo"></div>
 <script src="firebase-config.js"></script>
 <script>
 
@@ -116,14 +155,6 @@ function stats0(){const dl=last7().reverse(),mx=Math.max(4,...dl.map(d=>S.pomo[d
  const ks=Object.keys(by).sort((a,b)=>by[b]-by[a]).slice(0,3);
  return `<div class="tl"><div><b>${tot}</b><small>sesi fokus</small></div><div><b>${tot*25}</b><small>menit belajar</small></div><div><b>${sk}</b><small>hari beruntun</small></div></div><div class="bars">${dl.map(d=>{const n=S.pomo[d]||0;return `<div class="${d===iso()?'tdy':''}"><em>${n||''}</em><i style="height:${Math.max(4,Math.round(n/mx*66))}px"></i><small>${DAYS[wdOf(d)].slice(0,3)}</small></div>`}).join('')}</div>${ks.map(k=>`<div class="row" style="cursor:default"><span class="t">${esc(plabel(k))}</span><span class="tag">${by[k]*25} mnt</span></div>`).join('')}<small>Rutinitas selesai: ${ps?Math.round(pe/ps*100):0}% · 1 sesi = 25 menit</small>`}
 /* halaman */
-function home(){const h=new Date().getHours(),sal=h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam',wd=new Date().getDay(),rt=S.routines.filter(r=>rdays(r).includes(wd)),tot=S.todos.length+rt.length,dn=S.todos.filter(x=>x.done).length+rt.filter(r=>isD('routines',r)).length,pc=tot?Math.round(dn/tot*100):0,ag=agenda(pd()),pn=pend().slice(0,3),emp=!(S.courses.length+S.tasks.length+S.routines.length+S.todos.length);
- return `<div class="hero"><div class="hh"><div><small>${new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})}</small><b>${sal}${S.name?', '+esc(S.name):''}! 👋</b><div>${tot?`${dn} dari ${tot} kegiatan hari ini selesai`:'Belum ada kegiatan untuk dicentang'}</div></div><div class="ring" style="--p:${pc}%"><span>${pc}%</span></div></div></div>${nudge()}`
- +`<div class="sts"><button class="st" data-a="op" data-t="tgt"><div class="rg n"><b>＋</b></div><small>Target</small></button>${S.targets.map((t,i)=>`<button class="st" data-a="op" data-t="tgt" data-i="${t.id}"><div class="rg" style="--p:${tprog(t.id).p}%"><b>${EMO[i%8]}</b></div><small>${esc(t.t)}</small></button>`).join('')}</div>`
- +(emp?`<div class="card"><h2>👋 Mulai dari sini</h2><p class="s">Tiga langkah mudah:</p>${R({tp:'course',i:'',t:'1. Tambah mata kuliah',r:'›'})}${R({tp:'task',i:'',t:'2. Tambah tugas',r:'›'})}${R({tp:'rt',i:'',t:'3. Buat rutinitas harian',r:'›'})}</div>`:'')
- +`<div class="card"><div class="hd"><h2>Hari ini</h2><button class="lnk" data-a="op" data-t="tpl">Template</button></div>${ag.length?ag.map(agRow).join(''):'<div class="empty">Tidak ada kegiatan hari ini ✨</div>'}${ADD('Tambah','add')}</div>`
- +`<div class="card"><div class="hd"><h2>Tugas terdekat</h2><button class="lnk" data-a="go" data-p="study" data-s="tgs">Semua</button></div>${pn.length?pn.map(taskRow).join(''):'<div class="empty">Semua tugas beres 🎉</div>'}${ADD('Tambah tugas','task')}</div>`
- +`<div class="card"><h2>To-do</h2>${S.todos.map(x=>R({ck:'todos',i:x.id,d:x.done,tp:'todo',t:x.t,s:x.tg&&tgOf(x.tg)?tgOf(x.tg).t:''})).join('')||'<div class="empty">Kosong. Santai dulu.</div>'}${ADD('Tambah to-do','todo')}</div>`
- +`<div class="card"><h2>Minggu ini</h2>${stats()}</div>`}
 function dayRows(ds){const r=agenda(ds).map(agRow);S.tasks.filter(t=>t.due===ds).forEach(t=>r.push(taskRow(t)));S.targets.filter(t=>t.end===ds).forEach(t=>r.push(R({tp:'tgt',i:t.id,t:t.t,s:'Batas target',r:'<span class="tag">🎯</span>'})));S.mg.filter(x=>x.due===ds).forEach(x=>r.push(R({ck:'mg',i:x.id,d:x.done,tp:'mg',t:x.t,s:'Persiapan magang'})));return r.join('')}
 const mk=ds=>agenda(ds).some(a=>a.k!=='Rutinitas')||S.tasks.some(t=>t.due===ds&&!t.sub)||S.targets.some(t=>t.end===ds)||S.mg.some(x=>x.due===ds&&!x.done);
 function cal(){const y=CM.getFullYear(),m=CM.getMonth(),f=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();let c='<i></i>'.repeat(f);
@@ -217,7 +248,7 @@ const rtList=()=>S.routines.filter(r=>rdays(r).includes(RD)).sort((a,b)=>(a.time
 const JP=[['Komori Study','https://komoristdy.vercel.app/'],['Manabu Zen','https://manabuzen.my.id/']];
 const tgRow=t=>{const p=tprog(t.id);return `<div class="row" data-a="op" data-t="tgt" data-i="${t.id}"><span class="t"><b>${esc(t.t)}</b><div class="bar"><i style="width:${p.p}%"></i></div><small>${p.p}%${t.end?' · maks. '+t.end:''}</small></span>${t.end?dtag(t.end):''}</div>`};
 function home(){const h=new Date().getHours(),sal=h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam',wd=new Date().getDay(),rt=S.routines.filter(r=>rdays(r).includes(wd)),tot=S.todos.length+rt.length,dn=S.todos.filter(x=>x.done).length+rt.filter(r=>isD('routines',r)).length,pc=tot?Math.round(dn/tot*100):0,live=RD===wd,ds=pd(dateOf(RD)),ag=agenda(ds),pn=pend().slice(0,4),emp=!(S.courses.length+S.tasks.length+S.routines.length+S.todos.length);
- return `<div class="hero"><small>${new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})}</small><b>${sal}! 👋</b><div>${tot?`${dn} dari ${tot} kegiatan hari ini selesai`:'Belum ada kegiatan untuk dicentang hari ini'}</div><div class="pb"><i style="width:${pc}%"></i></div></div>`
+ return `<div class="hero"><div class="hh"><div><small>${new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})}</small><b>${sal}${S.name?', '+esc(S.name):''}! 👋</b><div class="hclk" id="hclk">${hm()}</div><div>${tot?`${dn} dari ${tot} kegiatan hari ini selesai`:'Belum ada kegiatan untuk dicentang'}</div></div><div class="ring" style="--p:${pc}%"><span>${pc}%</span></div></div></div>${nudge()}`
  +`<div class="sts"><button class="st" data-a="op" data-t="tgt"><div class="rg n"><b>＋</b></div><small>Target</small></button>${S.targets.map((t,i)=>`<button class="st" data-a="op" data-t="tgt" data-i="${t.id}"><div class="rg" style="--p:${tprog(t.id).p}%"><b>${EMO[i%8]}</b></div><small>${esc(t.t)}</small></button>`).join('')}</div>`
  +(emp?`<div class="card"><h2>👋 Mulai dari sini</h2><p class="s">Tiga langkah mudah:</p>${R({tp:'course',i:'',t:'1. Tambah mata kuliah',r:'›'})}${R({tp:'task',i:'',t:'2. Tambah tugas',r:'›'})}${R({tp:'rt',i:'',t:'3. Buat rutinitas harian',r:'›'})}</div>`:'')
  +`<div class="card"><div class="hd"><h2>Ringkasan</h2>${dsel()}</div>${ag.length?ag.map(agRow).join(''):'<div class="empty">Tidak ada kegiatan di hari ini ✨</div>'}${ADD('Tambah agenda','ev',{date:ds})}</div>`
@@ -271,7 +302,7 @@ function pushWidget(){try{if(!window.AmstdyBridge)return;const wd=new Date().get
  S.todos.filter(x=>!x.done).slice(0,3).forEach(x=>L.push('☐ '+x.t));
  AmstdyBridge.setToday(JSON.stringify({d:ds,t:new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short'}),p:tot?dn+' dari '+tot+' rutinitas & to-do selesai':'',l:L.slice(0,9)}))}catch(e){}}
 function fbPush(){if(!FBS||!FBS.user)return;clearTimeout(fbT);fbT=setTimeout(()=>FBS.push(),1500)}
-function afterSave(){pushWidget();fbPush()}
+function afterSave(){pushWidget();fbPush();clk()}
 async function fbInit(){if(!FBC.apiKey)return;
  try{const V='https://www.gstatic.com/firebasejs/10.14.1/',[a,au,fs]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);
   const app=a.initializeApp(FBC),auth=au.getAuth(app),db=fs.getFirestore(app);
@@ -296,6 +327,27 @@ Object.assign(A,{
  async sout(){try{await FBS.au.signOut(FBS.auth)}catch(e){}render()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pushWidget()});
 window.addEventListener('online',()=>{if(S._u)fbPush()});
+document.addEventListener('keydown',e=>{const t=e.target.tagName;if(e.key==='Escape'&&SH){A.cl();return}if(['INPUT','TEXTAREA','SELECT'].includes(t)||e.ctrlKey||e.metaKey||e.altKey||SH)return;if(e.key==='/'){e.preventDefault();A.op({t:'q'})}else if(e.key==='n'||e.key==='N'){A.op({t:'add'})}else if(e.key==='b'||e.key==='B'){$('#sbt').click()}});
+function hm(){const d=new Date(),p=n=>('0'+n).slice(-2);return p(d.getHours())+':'+p(d.getMinutes())}
+function clk(){const e=$('#hclk');if(e)e.textContent=hm()}
+setInterval(clk,10000);
+document.body.insertAdjacentHTML('beforeend','<button id="sbt" aria-label="Buka atau tutup menu samping"></button>');
+try{if(localStorage.getItem('amstdy_sbc')==='1')document.body.classList.add('sbc')}catch(e){}
+$('#sbt').addEventListener('click',()=>{const c=document.body.classList.toggle('sbc');try{localStorage.setItem('amstdy_sbc',c?'1':'0')}catch(e){}});
+S.bwl=S.bwl||[];
+const BWD=[['Google','https://www.google.com','p'],['Gmail','https://mail.google.com','p'],['Drive','https://drive.google.com','p'],['YouTube','https://www.youtube.com','p'],['Komori Study','https://komoristdy.vercel.app/','e'],['Manabu Zen','https://manabuzen.my.id/','e']];
+let BWU='';
+const bwPop=u=>window.open(u||'https://www.google.com','amstdy_browser','popup=yes,width=1100,height=760');
+function bwLoad(u){BWU=u;const f=$('#bwfr');f.style.display='block';f.src=u;$('#bwh').style.display='block';$('#bwi').value=u}
+function bwGo(v){v=(v||'').trim();if(!v)return;const web=/^https?:\/\//i.test(v);if(web||/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(v))bwLoad(web?v:'https://'+v);else bwPop('https://www.google.com/search?q='+encodeURIComponent(v))}
+function bwChips(){$('#bwch').innerHTML=BWD.map((c,i)=>`<button class="chp" data-bw="d${i}">${esc(c[0])}${c[2]==='p'?' ↗':''}</button>`).join('')+S.bwl.map((c,i)=>`<span class="chp"><span data-bw="c${i}">${esc(c.n)}</span> <b data-bwx="${i}">×</b></span>`).join('')+'<button class="chp" data-bw="add">＋ Pintasan</button>'}
+$('#bwrap').addEventListener('click',e=>{const t=e.target,k=t.dataset&&t.dataset.bw,x=t.dataset&&t.dataset.bwx;
+ if(x!=null){S.bwl.splice(+x,1);save();bwChips();return}
+ if(k){if(k==='add'){const u=prompt('Alamat situs (mis. classroom.google.com):');if(u){const n=prompt('Nama pintasan:',u.replace(/^https?:\/\//,'').split('/')[0]);if(n){S.bwl.push({n,u:/^https?:\/\//i.test(u)?u:'https://'+u});save();bwChips()}}}else if(k[0]==='d'){const c=BWD[+k.slice(1)];c[2]==='p'?bwPop(c[1]):bwLoad(c[1])}else bwLoad(S.bwl[+k.slice(1)].u);return}
+ if(t.id==='bwg')bwGo($('#bwi').value);else if(t.id==='bwo')bwPop(BWU);else if(t.id==='bwx'){const f=$('#bwfr');f.src='about:blank';f.style.display='none';$('#bwh').style.display='none';BWU=''}});
+$('#bwi').addEventListener('keydown',e=>{if(e.key==='Enter')bwGo(e.target.value)});
+const _r9=render;render=function(){_r9();document.body.classList.toggle('ph',page==='home');bwChips()};
+document.body.classList.toggle('ph',page==='home');bwChips();
 fbInit();pushWidget();
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
