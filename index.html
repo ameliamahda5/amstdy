@@ -134,8 +134,25 @@ body.ph #app>.c-tk{order:7}body.ph #app>.c-td{order:8}body.ph #app>.c-st{order:9
 header{background:rgba(214,238,255,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--bd)}
 :root[data-theme=dark] header{background:rgba(10,24,48,.72)}
 .dk{display:none}body.desk .dk{display:inline-block}body.desk #bwh{display:none!important}
+/* ===== v12: atur tata letak dashboard ===== */
+[data-lk]{position:relative}
+.rz{display:none}.lay{display:none}
+body.edl #app>[data-lk]{outline:2px dashed var(--ac);outline-offset:3px;cursor:grab}
+body.edl #app>[data-lk]>*:not(.rz):not(.mvc){pointer-events:none}
+body.edl #app>[data-lk].dg{opacity:.45}
+body.edl #app>[data-lk].dov{outline-style:solid;background:var(--in)}
+body.edl .rz{display:block;position:absolute;right:6px;bottom:6px;width:28px;height:28px;border-radius:10px;background:var(--ac);cursor:nwse-resize;z-index:3;touch-action:none}
+body.edl .rz::after{content:"";position:absolute;right:8px;bottom:8px;width:9px;height:9px;border:solid #fff;border-width:0 2.5px 2.5px 0}
+.edb{order:-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;border-radius:20px;background:var(--in);border:1px dashed var(--ac)}.edb span{flex:1;min-width:240px}
+@media(min-width:1000px){body.ph .lay{display:inline-flex;align-items:center;justify-content:center}}
+.lyl{display:none;text-align:center;order:99}body.ph .lyl{display:block}
+@media(min-width:1000px){body.ph .lyl{grid-column:1/-1}}
+@media(max-width:699px){body.ph #app{display:flex;flex-direction:column}}
+.mvc{display:none}
+body.edl .mvc{display:flex;position:absolute;top:8px;right:8px;gap:6px;z-index:4}
+.mvb,.mvh{width:38px;height:38px;border-radius:12px;border:0;background:var(--ac);color:#fff;font-size:16px;display:grid;place-items:center;cursor:pointer;touch-action:none;padding:0}.mvh{cursor:grab}
 </style></head><body>
-<header><span class="logo">amstdy</span><button class="srch" data-a="op" data-t="q">🔍 Cari tugas, catatan, jadwal... <kbd>/</kbd></button><button class="ic sicn" aria-label="Cari" data-a="op" data-t="q">🔍</button><button class="ic w" id="hp" data-a="op" data-t="pomo">🍅 25:00</button><button class="ic" aria-label="Pengaturan" data-a="go" data-p="me">⚙️</button></header>
+<header><span class="logo">amstdy</span><button class="srch" data-a="op" data-t="q">🔍 Cari tugas, catatan, jadwal... <kbd>/</kbd></button><button class="ic sicn" aria-label="Cari" data-a="op" data-t="q">🔍</button><button class="ic w" id="hp" data-a="op" data-t="pomo">🍅 25:00</button><button class="ic w lay" id="lyb" data-a="lyt">🧩 Atur</button><button class="ic" aria-label="Pengaturan" data-a="go" data-p="me">⚙️</button></header>
 <main id="app"></main><div id="bwrap"><div class="card"><div class="hd"><h2>🌐 Browser mini</h2><button class="ic dk" id="bwB" aria-label="Mundur">‹</button><button class="ic dk" id="bwF" aria-label="Maju">›</button><button class="ic dk" id="bwR" aria-label="Muat ulang">⟳</button><button class="ic" id="bwo" title="Buka di jendela baru" aria-label="Buka di jendela baru">↗</button><button class="ic" id="bwx" title="Tutup halaman" aria-label="Tutup halaman">✕</button></div><div class="bt"><input id="bwi" placeholder="Ketik alamat web, atau kata untuk mencari di Google..."><button class="btn" id="bwg">Buka</button></div><div class="chps" id="bwch"></div><p class="s" id="bwh" style="display:none">Kalau halaman kosong, situs itu tidak mengizinkan ditampilkan di dalam sini. Klik ↗ untuk membukanya di jendela baru.</p><iframe id="bwfr" class="fr" style="display:none;height:62vh" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe></div></div><div id="fab"></div><nav id="nav"></nav><div id="mo"></div>
 <script src="firebase-config.js"></script>
 <script>
@@ -149,7 +166,7 @@ const save=()=>{S._u=Date.now();try{localStorage.setItem('amstdy',JSON.stringify
 let page='home',st='tgs',CM=new Date(),CS=pd(),SH=null;
 const wdOf=s=>{const p=s.split('-');return new Date(+p[0],p[1]-1,+p[2]).getDay()},rdays=r=>r.wd&&r.wd.length?r.wd:[0,1,2,3,4,5,6];
 const dlabel=r=>{if(r.mode==='m')return 'Tgl '+(r.md||[]).slice().sort((a,b)=>a-b).join(', ')+' tiap bulan';const w=rdays(r).slice().sort().join();return w==='0,1,2,3,4,5,6'?'Setiap hari':w==='1,2,3,4,5'?'Hari kerja':w==='0,6'?'Weekend':WL.filter(x=>rdays(r).includes(x[0])).map(x=>x[1].slice(0,3)).join(', ')};
-const left=d=>Math.ceil((new Date(d+'T23:59:59')-Date.now())/864e5),trg=a=>a.time?a.time+(a.time2?'–'+a.time2:''):'-';
+const left=d=>Math.round((new Date(d+'T00:00:00')-new Date(pd()+'T00:00:00'))/864e5),trg=a=>a.time?a.time+(a.time2?'–'+a.time2:''):'-';
 const dtag=(d,done)=>{if(done)return '<span class="tag">Selesai</span>';if(!d)return '';const n=left(d);return `<span class="tag${n<=1?' hot':''}">${n<0?'lewat '+-n+' hr':n===0?'hari ini':n+' hari lagi'}</span>`};
 const semC=()=>S.courses.filter(c=>c.sem===S.cur),cname=id=>{const c=S.courses.find(x=>x.id===id);return c?c.n:''},tgOf=id=>S.targets.find(t=>t.id===id);
 const last7=()=>{const a=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);a.push(iso(d))}return a};
@@ -198,7 +215,7 @@ function study0(){const sg=[['tgs','Tugas'],['jad','Jadwal'],['ips','IPK'],['mgg
  if(st==='jp')b=`<div class="card"><h2>Kelas persiapan magang Jepang</h2>${S.jclasses.map(c=>R({tp:'jcls',i:c.id,t:c.n,s:`${c.day||'-'} · ${trg(c)}${c.room?' · '+c.room:''}`})).join('')||'<div class="empty">Belum ada kelas.</div>'}${ADD('Tambah kelas','jcls')}</div><div class="card"><h2>Situs belajar</h2><a class="row" target="_blank" rel="noopener" href="https://komoristdy.vercel.app/"><span class="t">Komori Study</span><span class="tag">Buka ↗</span></a><a class="row" target="_blank" rel="noopener" href="https://manabuzen.my.id/"><span class="t">Manabu Zen</span><span class="tag">Buka ↗</span></a></div>`;
  return{sem,b}}
 function notes(){const L=S.notes.slice().sort((a,b)=>(b.pin||0)-(a.pin||0)||b.u-a.u);return `<h1>Catatan</h1>`+(L.length?`<div class="ng">${L.map(n=>`<div class="card" data-a="op" data-t="note" data-i="${n.id}"><h2>${n.pin?'📌 ':''}${esc(n.t||'Tanpa judul')}</h2><p class="s">${esc(n.b||'')}</p><small>${new Date(n.u).toLocaleDateString('id-ID')}</small></div>`).join('')}</div>`:`<div class="emp"><div>🗒</div><b>Belum ada catatan</b><p class="s">Ketuk ＋ untuk mulai menulis.</p></div>`)}
-function me(){return `<h1>Atur</h1><div class="card"><h2>Profil</h2><div class="fm"><label>Nama panggilan<input data-set="name" value="${esc(S.name||'')}" placeholder="Misal: Amelia"></label><label>Target sesi fokus per hari<input type="number" min="1" max="20" data-set="goal" value="${+S.goal||4}"></label></div></div><div class="card"><h2>Tampilan</h2><div class="seg" style="margin:10px 0 0"><button class="${S.theme!=='dark'?'on':''}" data-a="th" data-v="light">☀️ Terang</button><button class="${S.theme==='dark'?'on':''}" data-a="th" data-v="dark">🌙 Gelap</button></div></div><div class="card"><h2>Template rutinitas</h2><p class="s">Isi rutinitas sekaligus untuk hari kerja atau weekend.</p><button class="btn gh" style="margin-top:8px" data-a="op" data-t="tpl">Buka template</button></div>${syncCard()}<div class="card"><h2>💾 Cadangan data</h2><p class="s">Data tersimpan di browser/perangkat ini saja (tidak dikirim ke server) dan tidak ikut pindah ke browser atau alamat lain. ${S.lastBk?'Terakhir dicadangkan '+new Date(S.lastBk).toLocaleDateString('id-ID'):'Belum pernah dicadangkan.'}</p><div class="bt" style="margin-top:10px"><button class="btn" data-a="bs">Bagikan / simpan ke Drive</button><button class="btn gh" data-a="bk">Unduh file</button><label class="btn gh" style="cursor:pointer">Pulihkan<input id="rsf" type="file" accept=".json" hidden></label></div></div><div class="card"><h2>Segera hadir</h2><p class="s">Widget layar hp, akun, dan penyimpanan lintas device.</p></div>`}
+function me(){return `<h1>Atur</h1><div class="card"><h2>Profil</h2><div class="fm"><label>Nama panggilan<input data-set="name" value="${esc(S.name||'')}" placeholder="Misal: Amelia"></label><label>Target sesi fokus per hari<input type="number" min="1" max="20" data-set="goal" value="${+S.goal||4}"></label></div></div><div class="card"><h2>Tampilan</h2><div class="seg" style="margin:10px 0 0"><button class="${S.theme!=='dark'?'on':''}" data-a="th" data-v="light">☀️ Terang</button><button class="${S.theme==='dark'?'on':''}" data-a="th" data-v="dark">🌙 Gelap</button></div></div><div class="card"><h2>Template rutinitas</h2><p class="s">Isi rutinitas sekaligus untuk hari kerja atau weekend.</p><button class="btn gh" style="margin-top:8px" data-a="op" data-t="tpl">Buka template</button></div>${syncCard()}${layCard()}<div class="card"><h2>💾 Cadangan data</h2><p class="s">Data tersimpan di browser/perangkat ini saja (tidak dikirim ke server) dan tidak ikut pindah ke browser atau alamat lain. ${S.lastBk?'Terakhir dicadangkan '+new Date(S.lastBk).toLocaleDateString('id-ID'):'Belum pernah dicadangkan.'}</p><div class="bt" style="margin-top:10px"><button class="btn" data-a="bs">Bagikan / simpan ke Drive</button><button class="btn gh" data-a="bk">Unduh file</button><label class="btn gh" style="cursor:pointer">Pulihkan<input id="rsf" type="file" accept=".json" hidden></label></div></div><div class="card"><h2>Tentang</h2><p class="s">amstdy · versi ${VER}</p><p class="s">Lebar layar sekarang: ${window.innerWidth} px. Menu samping aktif mulai 1000 px.</p></div>`}
 /* form */
 const FM={task:{L:'tasks',n:'Tugas',d:()=>({sem:S.cur,sub:0}),f:[['t','Judul tugas'],['c','Mata kuliah','sel:c'],['due','Deadline','date'],['via','Dikumpulkan lewat (LMS, email, WA...)'],['ans','Catatan / jawaban','area'],['link','Link Google Drive']]},
  course:{L:'courses',n:'Mata kuliah',d:()=>({sem:S.cur}),f:[['n','Nama mata kuliah'],['sks','SKS','number'],['day','Hari','day'],['time','Jam mulai','time'],['time2','Jam selesai','time'],['room','Ruang'],['lect','Dosen'],['tel','No. telp dosen','tel'],['link','Link Drive materi']]},
@@ -277,7 +294,7 @@ function home(){const h=new Date().getHours(),sal=h<11?'Selamat pagi':h<15?'Sela
  return `<div class="hero"><div class="hh"><div><small>${new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})}</small><b>${sal}${S.name?', '+esc(S.name):''}! 👋</b><div class="hclk" id="hclk">${hm()}</div><div>${tot?`${dn} dari ${tot} kegiatan hari ini selesai`:'Belum ada kegiatan untuk dicentang'}</div></div><div class="ring" style="--p:${pc}%"><span>${pc}%</span></div></div></div>${nudge()}`
  +`<div class="sts"><button class="st" data-a="op" data-t="tgt"><div class="rg n"><b>＋</b></div><small>Target</small></button>${S.targets.map((t,i)=>`<button class="st" data-a="op" data-t="tgt" data-i="${t.id}"><div class="rg" style="--p:${tprog(t.id).p}%"><b>${EMO[i%8]}</b></div><small>${esc(t.t)}</small></button>`).join('')}</div>`
  +(emp?`<div class="card c-wl"><h2>👋 Mulai dari sini</h2><p class="s">Tiga langkah mudah:</p>${R({tp:'course',i:'',t:'1. Tambah mata kuliah',r:'›'})}${R({tp:'task',i:'',t:'2. Tambah tugas',r:'›'})}${R({tp:'rt',i:'',t:'3. Buat rutinitas harian',r:'›'})}</div>`:'')
- +`${fcCard()}${tgCard()}<div class="card c-ag"><div class="hd"><h2>Ringkasan</h2>${dsel()}</div>${ag.length?ag.map(agRow).join(''):'<div class="empty">Tidak ada kegiatan di hari ini ✨</div>'}${ADD('Tambah agenda','ev',{date:ds})}</div>`
+ +`${fcCard()}${tgCard()}<div class="card c-ag"><div class="hd"><h2>Ringkasan</h2>${dsel()}</div>${smRows(ds,ag)}${ADD('Tambah agenda','ev',{date:ds})}</div>`
  +`<div class="card c-tk"><div class="hd"><h2>Tugas terdekat</h2><button class="lnk" data-a="go" data-p="study" data-s="tgs">Semua</button></div>${pn.length?pn.map(taskRow).join(''):'<div class="empty">Semua tugas beres 🎉</div>'}${ADD('Tambah tugas','task')}</div>`
  +`<div class="card c-rt"><div class="hd"><h2>Rutinitas</h2><button class="lnk" data-a="pl" data-t="rt">Kelola</button></div>${rtList().slice(0,5).map(r=>rtRow(r,live)).join('')||'<div class="empty">Belum ada rutinitas di hari ini.</div>'}${ADD('Tambah rutinitas','rt')}</div>`
  +`<div class="card c-td"><div class="hd"><h2>To-do</h2><button class="lnk" data-a="pl" data-t="todo">Semua</button></div>${S.todos.filter(x=>!x.done).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).slice(0,5).map(x=>R({ck:'todos',i:x.id,d:x.done,tp:'todo',t:x.t,s:x.tg&&tgOf(x.tg)?tgOf(x.tg).t:'',r:x.due?dtag(x.due,x.done):''})).join('')||'<div class="empty">Tidak ada to-do. Santai dulu 🌿</div>'}${ADD('Tambah to-do','todo')}</div>`
@@ -361,7 +378,7 @@ Object.assign(A,{
  async sout(){try{await FBS.au.signOut(FBS.auth)}catch(e){}render()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pushWidget()});
 window.addEventListener('online',()=>{if(S._u)fbPush()});
-document.addEventListener('keydown',e=>{const t=e.target.tagName;if(e.key==='Escape'&&SH){A.cl();return}if(['INPUT','TEXTAREA','SELECT'].includes(t)||e.ctrlKey||e.metaKey||e.altKey||SH)return;if(e.key==='/'){e.preventDefault();A.op({t:'q'})}else if(e.key==='n'||e.key==='N'){A.op({t:'add'})}else if(e.key==='b'||e.key==='B'){$('#sbt').click()}});
+document.addEventListener('keydown',e=>{const t=e.target.tagName;if(e.key==='Escape'&&SH){A.cl();return}if(['INPUT','TEXTAREA','SELECT'].includes(t)||e.ctrlKey||e.metaKey||e.altKey||SH)return;if(e.key==='/'){e.preventDefault();A.op({t:'q'})}else if(e.key==='n'||e.key==='N'){A.op({t:'add'})}else if(e.key==='b'||e.key==='B'){$('#sbt').click()}else if((e.key==='e'||e.key==='E')&&page==='home'&&isWide()){A.lyt()}});
 function hm(){const d=new Date(),p=n=>('0'+n).slice(-2);return p(d.getHours())+':'+p(d.getMinutes())}
 function clk(){const e=$('#hclk');if(e)e.textContent=hm()}
 setInterval(clk,10000);
@@ -388,7 +405,49 @@ $('#bwrap').addEventListener('click',e=>{const t=e.target,k=t.dataset&&t.dataset
 $('#bwi').addEventListener('keydown',e=>{if(e.key==='Enter')bwGo(e.target.value)});
 const _r9=render;render=function(){_r9();document.body.classList.toggle('ph',page==='home');bwChips()};
 document.body.classList.toggle('ph',page==='home');bwChips();
-fbInit();pushWidget();
+/* ===== v12: atur tata letak dashboard (laptop) ===== */
+const LK=['hero','fc','ag','rt','tg','tk','td','st'],LC={hero:'.hero',fc:'.c-fc',ag:'.c-ag',rt:'.c-rt',tg:'.c-tg',tk:'.c-tk',td:'.c-td',st:'.c-st'};
+let EDL=false,DK=null;
+const isWide=()=>!!(window.matchMedia&&matchMedia('(min-width:1000px)').matches);
+const MK=['hero','sts','ag','tk','rt','td','st'],MC={hero:'.hero',sts:'.sts',ag:'.c-ag',tk:'.c-tk',rt:'.c-rt',td:'.c-td',st:'.c-st'},ALLC=Object.assign({},LC,MC);
+const mord=()=>(S.lom&&S.lom.length===MK.length?S.lom:MK).slice();
+function applyLayout(){const home_=page==='home',wide=isWide();
+ Object.keys(ALLC).forEach(k=>{const e=document.querySelector('#app>'+ALLC[k]);if(!e)return;e.style.order='';e.style.gridColumn='';e.style.height='';e.style.overflow='';e.draggable=false;e.removeAttribute('data-lk');e.querySelectorAll(':scope>.rz,:scope>.mvc').forEach(x=>x.remove())});
+ if(!home_)return;
+ const keys=wide?LK:MK,cls=wide?LC:MC;
+ keys.forEach(k=>{const e=document.querySelector('#app>'+cls[k]);if(!e)return;
+  const lst=wide?S.lo:S.lom;if(lst){const i=lst.indexOf(k);if(i>-1)e.style.order=10+i}
+  if(wide){const sp=S.ls&&S.ls[k];if(sp)e.style.gridColumn='span '+sp;const h=S.lh&&S.lh[k];if(h){e.style.height=h+'px';e.style.overflow='auto'}}
+  if(EDL){e.setAttribute('data-lk',k);
+   if(wide){e.draggable=true;e.insertAdjacentHTML('beforeend','<div class="rz" data-rz="'+k+'" draggable="false" title="Tarik untuk mengubah ukuran"></div>')}
+   else e.insertAdjacentHTML('beforeend','<div class="mvc"><button class="mvb" data-a="mvu" data-k="'+k+'" aria-label="Naikkan">▲</button><button class="mvb" data-a="mvd" data-k="'+k+'" aria-label="Turunkan">▼</button><span class="mvh" data-mh="'+k+'" aria-label="Tarik untuk memindah">⠿</span></div>')}})}
+const _hL=home;home=function(){const h=_hL()+'<div class="lyl"><button class="btn gh sm" data-a="lyt">🧩 Atur tata letak kartu</button></div>';return EDL?'<div class="edb"><span><b>🧩 Mode atur tata letak.</b> '+(isWide()?'Tarik kartu untuk memindah, tarik kotak biru di sudut kanan-bawah untuk mengubah ukuran.':'Pakai tombol ▲ ▼ atau tarik pegangan ⠿ untuk memindah urutan kartu.')+'</span><button class="btn sm" data-a="lyt">Selesai</button><button class="btn gh sm" data-a="lyr">Kembalikan bawaan</button></div>'+h:h};PG.home=home;
+Object.assign(A,{lyt(){EDL=!EDL;document.body.classList.toggle('edl',EDL);render()},lyr(){if(!confirm('Kembalikan susunan kartu ke bawaan?'))return;S.lo=null;S.lom=null;S.ls={};S.lh={};save();render()}});
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('[data-lk]');if(!c||!EDL)return;DK=c.dataset.lk;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',DK)}catch(x){}c.classList.add('dg')});
+document.addEventListener('dragover',e=>{if(!DK)return;const c=e.target.closest&&e.target.closest('[data-lk]');if(c){e.preventDefault();document.querySelectorAll('.dov').forEach(x=>x.classList.remove('dov'));if(c.dataset.lk!==DK)c.classList.add('dov')}});
+document.addEventListener('drop',e=>{if(!DK)return;const c=e.target.closest&&e.target.closest('[data-lk]');if(c&&c.dataset.lk!==DK){e.preventDefault();const o=(S.lo&&S.lo.length===LK.length?S.lo:LK).slice(),i=o.indexOf(DK),j=o.indexOf(c.dataset.lk);o.splice(i,1);o.splice(j,0,DK);S.lo=o;save()}DK=null;render()});
+document.addEventListener('dragend',()=>{DK=null;document.querySelectorAll('.dg,.dov').forEach(x=>x.classList.remove('dg','dov'))});
+document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.rz');if(!h||!EDL)return;e.preventDefault();e.stopPropagation();
+ const k=h.dataset.rz,el=h.parentElement,g=$('#app'),gs=getComputedStyle(g),gap=parseFloat(gs.columnGap)||20,cw=(g.clientWidth-(parseFloat(gs.paddingLeft)||0)-(parseFloat(gs.paddingRight)||0)-gap*11)/12,r0=el.getBoundingClientRect();
+ el.draggable=false;h.setPointerCapture(e.pointerId);S.ls=S.ls||{};S.lh=S.lh||{};
+ const mv=ev=>{const sp=Math.max(3,Math.min(12,Math.round((ev.clientX-r0.left+gap)/(cw+gap))));S.ls[k]=sp;S.lh[k]=Math.max(110,Math.round(ev.clientY-r0.top));el.style.gridColumn='span '+sp;el.style.height=S.lh[k]+'px';el.style.overflow='auto'};
+ const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);save();render()};
+ h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up)});
+const _r10=render;render=function(){_r10();applyLayout();const b=$('#lyb');if(b)b.textContent=EDL?'✓ Selesai':'🧩 Atur'};
+try{matchMedia('(min-width:1000px)').addEventListener('change',()=>applyLayout())}catch(e){}
+applyLayout();
+const VER='13 · 7 Des 2026';
+function smRows(ds,ag){const t=pd(),r=ag.map(agRow);
+ S.todos.filter(x=>x.due?(x.due===ds||(ds===t&&!x.done&&x.due<t)):(ds===t&&!x.done)).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).forEach(x=>r.push(R({ck:'todos',i:x.id,d:x.done,tp:'todo',t:x.t,s:'To-do'+(x.tg&&tgOf(x.tg)?' · '+tgOf(x.tg).t:''),r:x.due?dtag(x.due,x.done):'<span class="tag">To-do</span>'})));
+ return r.join('')||'<div class="empty">Tidak ada kegiatan di hari ini ✨</div>'}
+function layCard(){return '<div class="card"><h2>🧩 Tata letak dashboard</h2><p class="s">Atur kartu di Beranda. Di laptop (lebar 1000 px ke atas): pindahkan dan ubah ukuran. Di hp dan tablet: ubah urutan.</p><button class="btn gh" style="margin-top:8px" data-a="lyg">Atur tata letak</button></div>'}
+Object.assign(A,{lyg(){page='home';EDL=true;document.body.classList.add('edl');render();scrollTo(0,0)}});
+Object.assign(A,{mvu(d){const o=mord(),i=o.indexOf(d.k);if(i>0){[o[i-1],o[i]]=[o[i],o[i-1]];S.lom=o;save();render()}},mvd(d){const o=mord(),i=o.indexOf(d.k);if(i>-1&&i<o.length-1){[o[i+1],o[i]]=[o[i],o[i+1]];S.lom=o;save();render()}}});
+document.addEventListener('pointerdown',e=>{const hd=e.target.closest&&e.target.closest('.mvh');if(!hd||!EDL)return;e.preventDefault();const el=hd.closest('[data-lk]'),k=el.dataset.lk;el.classList.add('dg');hd.setPointerCapture(e.pointerId);let over=null;
+ const mv=ev=>{const t=document.elementFromPoint(ev.clientX,ev.clientY),c=t&&t.closest&&t.closest('[data-lk]');document.querySelectorAll('.dov').forEach(x=>x.classList.remove('dov'));over=(c&&c.dataset.lk!==k)?c:null;if(over)over.classList.add('dov');if(ev.clientY<90)scrollBy(0,-14);else if(ev.clientY>innerHeight-110)scrollBy(0,14)};
+ const up=()=>{hd.removeEventListener('pointermove',mv);hd.removeEventListener('pointerup',up);hd.removeEventListener('pointercancel',up);if(over){const o=mord(),i=o.indexOf(k),j=o.indexOf(over.dataset.lk);o.splice(i,1);o.splice(j,0,k);S.lom=o;save()}render()};
+ hd.addEventListener('pointermove',mv);hd.addEventListener('pointerup',up);hd.addEventListener('pointercancel',up)});
+render();fbInit();pushWidget();
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 </script></body></html>
